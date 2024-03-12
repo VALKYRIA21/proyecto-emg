@@ -1,5 +1,11 @@
+import { HeaderSection } from "./components";
+
 function App() {
-  return <></>;
+  return (
+    <>
+      <HeaderSection />
+    </>
+  );
 }
 
 export default App;
