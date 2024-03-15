@@ -11,7 +11,7 @@ export const servicesDataDEV: Services[] = [
     },
   },
   {
-    id: 1,
+    id: 2,
     name: "Desarrollo Web",
     description: "Desarrollo de páginas web",
     image: "",
@@ -20,7 +20,7 @@ export const servicesDataDEV: Services[] = [
     },
   },
   {
-    id: 1,
+    id: 3,
     name: "Desarrollo de sistemas web",
     description: "Desarrollo de sistemas y aplicaciones web",
     image: "",

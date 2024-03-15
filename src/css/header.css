@@ -1,5 +1,7 @@
 /* Header styles */
 
-.header {
+.header-background {
   background-image: url("../assets/header-fondo-principal.png");
+  background-size: cover;
+  background-repeat: no-repeat;
 }
