@@ -5,10 +5,42 @@ import "../css/header.css";
 export const HeaderSection = () => {
   return (
     <>
-      <div className="header-background">
-        <br />
-        <div></div>
-      </div>
+      <header className="master-header">
+        <nav className="navbar">
+          <ul>
+            <li>
+              <a href="#">EMPRESA</a>
+            </li>
+            <li>
+              <a href="#">SERVICIOS</a>
+            </li>
+            <li>
+              <a href="#">CONTACTO</a>
+            </li>
+            <li>
+              <a href="#">DÓNDE ESTAMOS?</a>
+            </li>
+          </ul>
+          <a
+            href="#"
+            className="boton-cotizar"
+          >
+            COTIZA TU PROYECTO
+          </a>
+        </nav>
+        <div className="section-titulo-parrafo">
+          <h1>PROYECTOS EMG</h1>
+          <h4>
+            Desde 1980 brindado soluciones a <br /> sus problemas eléctricos.
+          </h4>
+          <a
+            href=""
+            className="servicios-link"
+          >
+            CONOCE NUESTROS SERVICIOS
+          </a>
+        </div>
+      </header>
     </>
   );
 };
