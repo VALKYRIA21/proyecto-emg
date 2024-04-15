@@ -1,4 +1,5 @@
 import React from "react";
+
 // Styles
 import "../css/header.css";
 
@@ -7,6 +8,14 @@ export const HeaderSection = () => {
     <>
       <header className="master-header">
         <nav className="navbar">
+          <div className="logo-container">
+            <img
+              src={require("../assets/img/logo.png")}
+              alt="logo"
+              className="logo"
+            />
+          </div>
+
           <ul>
             <li>
               <a href="#">EMPRESA</a>
@@ -39,6 +48,13 @@ export const HeaderSection = () => {
           >
             CONOCE NUESTROS SERVICIOS
           </a>
+        </div>
+        <div className="container-foco">
+          <img
+            src={require("../assets/img/mano-foco-imagen.png")}
+            alt="manoFoco"
+            className="mano-foco"
+          />
         </div>
       </header>
     </>

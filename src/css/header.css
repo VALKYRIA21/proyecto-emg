@@ -29,6 +29,19 @@
   padding: 20px;
 }
 
+.logo {
+  position: relative; /* Establece el posicionamiento relativo */
+  z-index: 1;
+  height: 56px;
+  width: 150px;
+}
+
+.logo-container {
+  margin-right: auto;
+  padding-top: 15px;
+  margin-left: 80px;
+}
+
 .navbar ul {
   display: flex;
   list-style-type: none;
@@ -69,7 +82,7 @@
 
 .section-titulo-parrafo {
   margin-left: 95px;
-  padding-top: 8.5px;
+  padding-top: 60px;
 }
 
 .section-titulo-parrafo h1 {
@@ -119,4 +132,17 @@
   position: absolute;
   right: -35px;
   width: 10px;
+}
+
+.container-foco {
+  position: relative;
+  top: -355px;
+  padding-top: 50px;
+}
+
+.mano-foco {
+  position: relative;
+  width: auto;
+  height: auto;
+  right: -405px;
 }

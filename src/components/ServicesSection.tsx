@@ -1,4 +1,4 @@
-import React from "react";
+import "../css/services.css";
 
 export const ServicesSection = () => {
   return <></>;
