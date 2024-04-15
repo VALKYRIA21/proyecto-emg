@@ -18,20 +18,20 @@ export const HeaderSection = () => {
 
           <ul>
             <li>
-              <a href="#">EMPRESA</a>
+              <a href="/">EMPRESA</a>
             </li>
             <li>
-              <a href="#">SERVICIOS</a>
+              <a href="/">SERVICIOS</a>
             </li>
             <li>
-              <a href="#">CONTACTO</a>
+              <a href="/">CONTACTO</a>
             </li>
             <li>
-              <a href="#">DÓNDE ESTAMOS?</a>
+              <a href="/">DÓNDE ESTAMOS?</a>
             </li>
           </ul>
           <a
-            href="#"
+            href="/"
             className="boton-cotizar"
           >
             COTIZA TU PROYECTO
@@ -43,7 +43,7 @@ export const HeaderSection = () => {
             Desde 1980 brindado soluciones a <br /> sus problemas eléctricos.
           </h4>
           <a
-            href=""
+            href="/"
             className="servicios-link"
           >
             CONOCE NUESTROS SERVICIOS
@@ -57,6 +57,7 @@ export const HeaderSection = () => {
           />
         </div>
       </header>
+      <>Fernando Berrio Dev 2024</>
     </>
   );
 };
