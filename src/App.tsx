@@ -1,10 +1,11 @@
-import { HeaderSection, ServicesSection } from "./components";
+import { FooterSection, HeaderSection, ServicesSection } from "./components";
 
 function App() {
   return (
     <>
       <HeaderSection />
       <ServicesSection />
+      <FooterSection />
     </>
   );
 }

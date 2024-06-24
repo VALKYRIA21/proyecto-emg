@@ -1,5 +1,19 @@
-import React from "react";
+import "../css/footer.css";
 
 export const FooterSection = () => {
-  return <></>;
+  return (
+    <>
+      <footer className="footer">
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+      </footer>
+    </>
+  );
 };

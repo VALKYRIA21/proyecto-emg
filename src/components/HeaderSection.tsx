@@ -49,15 +49,14 @@ export const HeaderSection = () => {
             CONOCE NUESTROS SERVICIOS
           </a>
         </div>
-        <div className="container-foco">
+        {/* <div className="container-foco">
           <img
             src={require("../assets/img/mano-foco-imagen.png")}
             alt="manoFoco"
             className="mano-foco"
           />
-        </div>
+        </div> */}
       </header>
-      <>Fernando Berrio Dev 2024</>
     </>
   );
 };
