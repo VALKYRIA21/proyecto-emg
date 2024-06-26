@@ -15,4 +15,90 @@
 
 footer {
   background-color: #07ae4d;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-container {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 45px 20px;
+}
+
+.footer-column {
+  flex: 1;
+  padding: 0 10px;
+}
+
+.footer-logo {
+  height: auto;
+  max-width: 250px;
+}
+
+.footer-column p {
+  font-family: "IstokWeb", sans-serif;
+  font-size: 1.2em;
+  font-style: italic;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.social-icons img {
+  background-color: white;
+  border-radius: 50%;
+  height: 30px;
+  padding: 5px;
+  width: 30px;
+}
+
+.footer-bottom {
+  font-size: 0.9em;
+  margin-top: 20px;
+}
+
+.footer-bottom span {
+  font-weight: bold;
+}
+
+.footer-bottom p {
+  font-family: "IstokWeb", sans-serif;
+}
+
+.credit-section {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.credit-item {
+  text-align: center;
+}
+
+.credit-icons {
+  display: flex;
+  justify-content: center;
+}
+
+.credit-icons img {
+  height: 30px;
+  margin: 0 5px;
+  width: 30px;
+}
+
+.link-social {
+  color: #ffffff;
+  text-decoration: none;
 }
