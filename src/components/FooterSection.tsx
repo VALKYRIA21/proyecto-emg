@@ -96,7 +96,14 @@ export const FooterSection = () => {
                 <BrushIcon sx={{ fontSize: 50 }} />
               </div>
               <p>
-                <span>araefe</span>
+                <span>
+                  <a
+                    href="https://www.behance.net/araefe"
+                    className="link-social"
+                  >
+                    araefe
+                  </a>
+                </span>
               </p>
             </div>
             <div className="credit-item">

@@ -1,0 +1,21 @@
+/* #13b454 */
+/* About styles */
+/* FontStyle 1 */
+@font-face {
+  font-family: "IstokWeb";
+  src: url("../assets/fonts/IstokWeb-Regular.ttf") format("truetype");
+  font-family: "ExoItalicFontWeightVariable";
+  src: url("../assets/fonts/Exo2-Italic-VariableFont_wght.ttf")
+    format("truetype");
+}
+/* FontStyle 2 */
+@font-face {
+  font-family: "ExoFontWeightVariable";
+  src: url("../assets/fonts/Exo-VariableFont_wght.ttf") format("truetype");
+}
+
+.container-about {
+  background: #13b454;
+
+  padding: 20px 0;
+}
