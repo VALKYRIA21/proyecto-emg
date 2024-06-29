@@ -14,7 +14,7 @@
 }
 
 .master-header {
-  background-image: url("../assets/img/header-fondo-principal.png");
+  background-image: url("../assets/img/header-fondo-principal.webp");
   background-position: center;
   background-size: cover;
   display: flex;
@@ -135,14 +135,15 @@
 }
 
 .container-foco {
+  height: 100vh;
   position: relative;
-  top: -355px;
-  padding-top: 50px;
 }
 
 .mano-foco {
-  position: relative;
-  width: auto;
   height: auto;
-  right: -405px;
+  position: absolute;
+  right: 0px;
+  top: -5%;
+  transform: translateY(-50%);
+  width: auto;
 }

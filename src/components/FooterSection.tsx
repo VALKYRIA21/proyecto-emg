@@ -67,7 +67,7 @@ export const FooterSection = () => {
         <div className="footer-container">
           <div className="footer-column">
             <img
-              src={require("../assets/img/logo.png")}
+              src={require("../assets/img/logo.webp")}
               alt="Logo"
               className="footer-logo"
             />

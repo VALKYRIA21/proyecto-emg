@@ -10,7 +10,7 @@ export const HeaderSection = () => {
         <nav className="navbar">
           <div className="logo-container">
             <img
-              src={require("../assets/img/logo.png")}
+              src={require("../assets/img/logo.webp")}
               alt="logo"
               className="logo"
             />
@@ -43,19 +43,19 @@ export const HeaderSection = () => {
             Desde 1980 brindado soluciones a <br /> sus problemas eléctricos.
           </h4>
           <a
-            href="/"
+            href="#services"
             className="servicios-link"
           >
             CONOCE NUESTROS SERVICIOS
           </a>
         </div>
-        {/* <div className="container-foco">
+        <div className="container-foco">
           <img
-            src={require("../assets/img/mano-foco-imagen.png")}
+            src={require("../assets/img/mano-foco-imagen.webp")}
             alt="manoFoco"
             className="mano-foco"
           />
-        </div> */}
+        </div>
       </header>
     </>
   );
