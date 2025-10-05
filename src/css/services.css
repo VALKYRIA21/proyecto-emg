@@ -3,10 +3,14 @@
 @font-face {
   font-family: "IstokWeb";
   src: url("../assets/fonts/IstokWeb-Regular.ttf") format("truetype");
+}
+
+@font-face {
   font-family: "ExoItalicFontWeightVariable";
   src: url("../assets/fonts/Exo2-Italic-VariableFont_wght.ttf")
     format("truetype");
 }
+
 /* FontStyle 2 */
 @font-face {
   font-family: "ExoFontWeightVariable";
@@ -15,7 +19,7 @@
 
 .titulo-servicios {
   margin-left: 115px;
-  padding-top: 150px;
+  padding-top: 80px;
 }
 
 .titulo-servicios p {
@@ -50,4 +54,248 @@
   right: -360px;
   top: -18.5px;
   width: 10px;
+}
+
+/* Services styles - Versión Compacta Mejorada */
+.services-container {
+  padding: 40px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.service-category {
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: clamp(18px, 4vw, 24px);
+  color: #515151;
+  margin-bottom: 20px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 15px;
+  justify-content: center;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: visible; /* Cambiado a visible para que la imagen sobresalga */
+  border: 1px solid #e0e0e0;
+  max-width: 380px;
+  margin: 0 auto;
+  width: 100%;
+  min-height: 80px;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 12px 10px 25px; /* Más padding izquierdo para compensar imagen */
+  position: relative;
+  min-height: 70px;
+  gap: 8px;
+}
+
+.card-image-container {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2; /* Para que quede por encima del borde del card */
+}
+
+.card-image {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: absolute;
+  left: -20px; /* Sobresale del card */
+  top: 50%;
+  transform: translateY(-50%); /* Centrado vertical */
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  color: #999;
+  font-size: 8px;
+  font-family: "IstokWeb", sans-serif;
+  text-align: center;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 35px; /* Espacio para el botón */
+  margin-left: 40px; /* Espacio para la imagen que sobresale */
+}
+
+.service-name {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: clamp(14px, 2vw, 15px);
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 3px;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.service-description {
+  font-family: "IstokWeb", sans-serif;
+  font-size: clamp(11px, 1.6vw, 12px);
+  color: #666;
+  line-height: 1.2;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.card-plus-btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  flex-shrink: 0;
+  margin: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.card-plus-btn:hover {
+  background: #45a049;
+  transform: scale(1.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive para versión compacta mejorada */
+@media (max-width: 768px) {
+  .services-container {
+    padding: 30px 10px;
+  }
+
+  .service-category {
+    margin-bottom: 30px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .service-card {
+    min-height: 70px;
+    max-width: 100%;
+  }
+
+  .card-content {
+    padding: 10px 10px 8px 22px;
+    min-height: 65px;
+    gap: 6px;
+  }
+
+  .card-image {
+    width: 45px;
+    height: 45px;
+    left: -15px;
+  }
+
+  .card-info {
+    margin-left: 35px;
+    padding-right: 30px;
+  }
+
+  .card-plus-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    bottom: 5px;
+    right: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-container {
+    padding: 20px 8px;
+  }
+
+  .card-content {
+    padding: 8px 8px 6px 20px;
+    min-height: 60px;
+  }
+
+  .card-image {
+    width: 40px;
+    height: 40px;
+    left: -12px;
+    border-width: 2px;
+  }
+
+  .card-info {
+    margin-left: 30px;
+    padding-right: 25px;
+  }
+
+  .service-name {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .service-description {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+
+  .card-plus-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    bottom: 4px;
+    right: 4px;
+  }
+}
+
+/* Para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .service-card {
+    min-height: 75px;
+  }
 }

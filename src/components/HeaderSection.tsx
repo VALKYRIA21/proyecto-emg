@@ -1,9 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 
 // Styles
+// @ts-ignore
 import "../css/header.css";
 
 export const HeaderSection = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <>
       <header className="master-header">
@@ -16,31 +27,76 @@ export const HeaderSection = () => {
             />
           </div>
 
-          <ul>
+          {/* Hamburger Menu para móvil */}
+          <button
+            className={`hamburger-menu ${isMenuOpen ? "active" : ""}`}
+            onClick={toggleMenu}
+            aria-label="Abrir menú"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          {/* Menú principal */}
+          <ul className={`nav-menu ${isMenuOpen ? "active" : ""}`}>
             <li>
-              <a href="/">EMPRESA</a>
+              <a
+                href="/"
+                onClick={closeMenu}
+              >
+                EMPRESA
+              </a>
             </li>
             <li>
-              <a href="/">SERVICIOS</a>
+              <a
+                href="/"
+                onClick={closeMenu}
+              >
+                SERVICIOS
+              </a>
             </li>
             <li>
-              <a href="/">CONTACTO</a>
+              <a
+                href="/"
+                onClick={closeMenu}
+              >
+                CONTACTO
+              </a>
             </li>
             <li>
-              <a href="/">DÓNDE ESTAMOS?</a>
+              <a
+                href="/"
+                onClick={closeMenu}
+              >
+                DÓNDE ESTAMOS?
+              </a>
+            </li>
+            <li className="mobile-cotizar">
+              <a
+                href="/"
+                className="boton-cotizar mobile"
+                onClick={closeMenu}
+              >
+                COTIZA TU PROYECTO
+              </a>
             </li>
           </ul>
+
+          {/* Botón cotizar para desktop */}
           <a
             href="/"
-            className="boton-cotizar"
+            className="boton-cotizar desktop"
           >
             COTIZA TU PROYECTO
           </a>
         </nav>
+
         <div className="section-titulo-parrafo">
           <h1>PROYECTOS EMG</h1>
           <h4>
-            Desde 1980 brindado soluciones a <br /> sus problemas eléctricos.
+            Desde 1980 brindado soluciones a <br className="desktop-br" /> sus
+            problemas eléctricos.
           </h4>
           <a
             href="#services"
@@ -49,12 +105,13 @@ export const HeaderSection = () => {
             CONOCE NUESTROS SERVICIOS
           </a>
         </div>
+
         <div className="container-foco">
-          <img
+          {/* <img
             src={require("../assets/img/mano-foco-imagen.webp")}
             alt="manoFoco"
             className="mano-foco"
-          />
+          /> */}
         </div>
       </header>
     </>

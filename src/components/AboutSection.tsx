@@ -1,3 +1,4 @@
+// @ts-ignore
 import "../css/about.css";
 
 export const AboutSection = () => {
