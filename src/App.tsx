@@ -1,6 +1,6 @@
 import {
   AboutSection,
-  ContactSection,
+  //ContactSection,
   FooterSection,
   HeaderSection,
   ServicesSection,
