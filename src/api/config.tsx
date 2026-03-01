@@ -1,4 +1,4 @@
 // Definir la URL base de tu API
-const baseURL = "https://pydolarvenezuela-api.vercel.app/api/v1";
+const baseURL = "";
 // Export
 export default baseURL;

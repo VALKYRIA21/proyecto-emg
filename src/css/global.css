@@ -1,0 +1,7 @@
+/* Gradiente gigante de Esmeralda oscuro a Verde Lima amarillento */
+.bottom-gradient-wrapper {
+  background: linear-gradient(180deg, #07ae4d 0%, #a8e13a 100%);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}

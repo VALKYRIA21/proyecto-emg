@@ -1,10 +1,8 @@
+import React, { useState } from "react";
 // @ts-ignore
 import "../css/services.css";
 import { servicesDataENG } from "../data/servicesEMG";
-import { servicesDataDEV } from "../data/servicesDEV";
-import { servicesDataRefrigeration } from "../data/servicesRefrigeration";
 import { ServiceCardComponent } from "./ServiceCardComponent";
-import { useState } from "react";
 
 export const ServicesSection = () => {
   const [selectedService, setSelectedService] = useState(null);
@@ -19,15 +17,16 @@ export const ServicesSection = () => {
 
   return (
     <>
-      <div className="titulo-servicios">
-        <p>Servicios</p>
-      </div>
-      <u className="servicios-titulo-link"></u>
+      <div
+        className="services-main-wrapper"
+        id="services"
+      >
+        <div className="section-title-wrapper left">
+          <h2 className="section-title text-gray">Servicios</h2>
+          <div className="title-line dark-line"></div>
+        </div>
 
-      <div className="services-container">
-        {/* Sección de Servicios Eléctricos */}
-        <div className="service-category">
-          <h2 className="category-title">Servicios Eléctricos</h2>
+        <div className="services-container">
           <div className="services-grid">
             {servicesDataENG.map((service) => (
               <ServiceCardComponent
@@ -38,37 +37,8 @@ export const ServicesSection = () => {
             ))}
           </div>
         </div>
-
-        {/* Sección de Desarrollo */}
-        <div className="service-category">
-          <h2 className="category-title">Desarrollo</h2>
-          <div className="services-grid">
-            {servicesDataDEV.map((service) => (
-              <ServiceCardComponent
-                key={service.id}
-                service={service}
-                onClick={handleServiceClick}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Sección de Refrigeración */}
-        <div className="service-category">
-          <h2 className="category-title">Refrigeración</h2>
-          <div className="services-grid">
-            {servicesDataRefrigeration.map((service) => (
-              <ServiceCardComponent
-                key={service.id}
-                service={service}
-                onClick={handleServiceClick}
-              />
-            ))}
-          </div>
-        </div>
       </div>
 
-      {/* Modal */}
       {selectedService && (
         <div
           className="modal-overlay"
@@ -84,7 +54,6 @@ export const ServicesSection = () => {
             >
               ×
             </button>
-            {/* <h2>{selectedService.name}</h2> */}
           </div>
         </div>
       )}

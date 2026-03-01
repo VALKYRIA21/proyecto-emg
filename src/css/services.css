@@ -1,301 +1,210 @@
-/* Services styles */
-/* FontStyle 1 */
 @font-face {
   font-family: "IstokWeb";
   src: url("../assets/fonts/IstokWeb-Regular.ttf") format("truetype");
 }
-
-@font-face {
-  font-family: "ExoItalicFontWeightVariable";
-  src: url("../assets/fonts/Exo2-Italic-VariableFont_wght.ttf")
-    format("truetype");
-}
-
-/* FontStyle 2 */
 @font-face {
   font-family: "ExoFontWeightVariable";
   src: url("../assets/fonts/Exo-VariableFont_wght.ttf") format("truetype");
 }
 
-.titulo-servicios {
-  margin-left: 115px;
-  padding-top: 80px;
+.services-main-wrapper {
+  width: 100%; /* <-- Ocupa todo el ancho físico de la pantalla */
+  padding: 80px 0; /* Padding horizontal debe ser 0 para abarcar los bordes */
+  overflow: hidden; /* Esto recortará la línea exacto en los bordes totales de la ventana */
+  display: flex;
+  flex-direction: column;
 }
 
-.titulo-servicios p {
-  color: #515151;
+/* CONTENEDOR FLEX PARA QUE LA LÍNEA RELATIVA FUNCIONE */
+.section-title-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 60px;
+}
+.section-title-wrapper.left {
+  align-self: flex-start;
+  /* Esta fórmula posiciona tu título en línea similar a la sección "Contacto" usando la medida de 1200px + 10vw */
+  margin-left: max(5vw, calc((100% - 1200px) / 2 + 10vw));
+}
+.section-title {
   font-family: "IstokWeb", sans-serif;
-  font-size: 25px;
+  font-size: 28px;
   font-style: italic;
   font-weight: 400;
+  margin: 0;
 }
-
-.servicios-titulo-link {
-  position: relative;
-  text-decoration: none;
-}
-
-.servicios-titulo-link::after {
-  background-color: #515151;
-  content: "";
-  height: 3px;
-  left: 1px;
-  position: absolute;
-  top: -15px;
-  width: 350px;
-}
-
-.servicios-titulo-link::before {
-  background-color: #515151;
-  border-radius: 50%;
-  content: "";
-  height: 10px;
-  position: absolute;
-  right: -360px;
-  top: -18.5px;
-  width: 10px;
-}
-
-/* Services styles - Versión Compacta Mejorada */
-.services-container {
-  padding: 40px 5%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.service-category {
-  margin-bottom: 40px;
-}
-
-.category-title {
-  font-family: "ExoFontWeightVariable", sans-serif;
-  font-size: clamp(18px, 4vw, 24px);
+.text-gray {
   color: #515151;
-  margin-bottom: 20px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #e0e0e0;
-  text-align: center;
+}
+
+/* LÍNEA PEGADA AL EXTREMO IZQUIERDO DE LA PANTALLA */
+.section-title-wrapper.left .title-line {
+  position: absolute;
+  bottom: -5px;
+  right: -15px; /* <-- Empieza 15px a la derecha del texto "Servicios" */
+  left: auto; /* <-- IMPORTANTE: Borra el left: -50vw anterior */
+  width: 100vw; /* <-- Cruza el 100% real de la pantalla hacia la izquierda (así se pega siempre a la izquierda) */
+  height: 2px;
+  background-color: #515151;
+}
+
+.section-title-wrapper.left .title-line::after {
+  content: "";
+  position: absolute;
+  right: 0; /* El círculo va en la pura punta del lado derecho de la línea */
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: inherit;
+}
+
+.services-container {
+  max-width: 1000px; /* <-- Mantiene el agrupamiento de las tarjetas */
+  margin: 0 auto; /* <-- Centra el grid de tarjetas nuevamente */
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.service-name {
+  font-family: "IstokWeb", sans-serif;
+  font-size: 16px; /* Ligeramente más grande */
+  color: #515151; /* Gris oscuro en lugar de #333 */
+  margin: 0;
+  line-height: 1.4;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 60px;
   justify-content: center;
 }
 
 .service-card {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  overflow: visible; /* Cambiado a visible para que la imagen sobresalga */
-  border: 1px solid #e0e0e0;
-  max-width: 380px;
-  margin: 0 auto;
-  width: 100%;
-  min-height: 80px;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 15px; /* <-- Cambiado de 100px a 15px para estilo de tarjeta */
+  display: flex;
+  align-items: center;
+  padding: 25px 30px 25px 75px; /* <-- Padding ajustado para balancear el texto con la foto redonda */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra elegante similar a la imagen */
+  border: none;
+  width: calc(100% - 50px);
+  min-height: 110px; /* <-- Aumentamos altura para dar espacio al texto */
+  margin-left: 50px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  overflow: visible !important;
 }
 
 .service-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.card-content {
-  display: flex;
-  align-items: flex-start;
-  padding: 12px 12px 10px 25px; /* Más padding izquierdo para compensar imagen */
-  position: relative;
-  min-height: 70px;
-  gap: 8px;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
 .card-image-container {
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2; /* Para que quede por encima del borde del card */
-}
-
-.card-image {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #f5f5f5;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
   position: absolute;
-  left: -20px; /* Sobresale del card */
+  left: -45px;
   top: 50%;
-  transform: translateY(-50%); /* Centrado vertical */
+  transform: translateY(-50%);
+  width: 110px; /* <-- Aumentado de 95px a 110px */
+  height: 110px; /* <-- Aumentado de 95px a 110px */
+  border-radius: 50%;
+  border: 4px solid #515151; /* <-- El grosor gris de la maqueta */
+  overflow: hidden;
+  background: #fff;
+  z-index: 2;
 }
 
-.card-image img {
+.card-image-container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(100%);
 }
-
 .image-placeholder {
-  color: #999;
-  font-size: 8px;
-  font-family: "IstokWeb", sans-serif;
-  text-align: center;
+  background: #eee;
+  width: 100%;
+  height: 100%;
 }
 
 .card-info {
-  flex: 1;
-  min-width: 0;
-  padding-right: 35px; /* Espacio para el botón */
-  margin-left: 40px; /* Espacio para la imagen que sobresale */
+  flex-grow: 1;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 20px;
 }
-
 .service-name {
-  font-family: "ExoFontWeightVariable", sans-serif;
-  font-size: clamp(14px, 2vw, 15px);
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 3px;
-  line-height: 1.2;
-  word-wrap: break-word;
-}
-
-.service-description {
-  font-family: "IstokWeb", sans-serif;
-  font-size: clamp(11px, 1.6vw, 12px);
-  color: #666;
-  line-height: 1.2;
+  font-family:
+    "ExoFontWeightVariable", "IstokWeb", sans-serif; /* Usamos Exo para más elegancia */
+  font-size: 17px; /* Aumentamos el tamaño de 14px a 17px para mejorar la legibilidad */
+  font-weight: 600; /* Grosor semi-bold de la fuente variable para que el título resalte claramente */
+  color: #3f3f3f; /* Un gris levemente más profundo y definido para mayor contraste que #515151 */
   margin: 0;
-  word-wrap: break-word;
+  line-height: 1.35; /* Interlineado ajustado y balanceado para cuando el título ocupa 2 líneas */
+  letter-spacing: -0.01em; /* Un tracking ligeramente negativo da ese toque moderno corporativo */
 }
 
 .card-plus-btn {
   position: absolute;
-  bottom: 6px;
-  right: 6px;
-  width: 25px;
-  height: 25px;
-  border-radius: 5px;
-  background: #4caf50;
+  bottom: 0px; /* <-- Asegura tope abajo */
+  right: 0px; /* <-- Asegura tope derecha */
+  width: 40px;
+  height: 40px;
+  background-color: #00a859;
   color: white;
   border: none;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+  border-radius: 15px 0 15px 0 !important; /* <-- Curvado Top-Left y Bottom-Right adaptándose al .service-card principal */
+  font-size: 28px;
+  font-weight: 300;
   display: flex;
-  align-items: center;
   justify-content: center;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  flex-shrink: 0;
-  margin: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  align-items: center;
+  line-height: 0;
+  padding-bottom: 4px;
+  cursor: pointer;
+  box-shadow: none; /* <-- Eliminada la sombra para integrarse a la tarjeta */
+  z-index: 3;
 }
 
 .card-plus-btn:hover {
-  background: #45a049;
-  transform: scale(1.1);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  background-color: #008f45;
+  transform: scale(1.05); /* Pequeño efecto al pasar el mouse */
 }
 
-/* Responsive para versión compacta mejorada */
 @media (max-width: 768px) {
-  .services-container {
-    padding: 30px 10px;
-  }
-
-  .service-category {
-    margin-bottom: 30px;
-  }
-
   .services-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 40px;
   }
-
+  .section-title-wrapper.left {
+    margin-left: 0;
+    align-self: center;
+  }
+  .services-main-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
   .service-card {
-    min-height: 70px;
-    max-width: 100%;
-  }
-
-  .card-content {
-    padding: 10px 10px 8px 22px;
-    min-height: 65px;
-    gap: 6px;
-  }
-
-  .card-image {
-    width: 45px;
-    height: 45px;
-    left: -15px;
-  }
-
-  .card-info {
-    margin-left: 35px;
-    padding-right: 30px;
-  }
-
-  .card-plus-btn {
-    width: 22px;
-    height: 22px;
-    font-size: 14px;
-    bottom: 5px;
-    right: 5px;
-  }
-}
-
-@media (max-width: 480px) {
-  .services-container {
-    padding: 20px 8px;
-  }
-
-  .card-content {
-    padding: 8px 8px 6px 20px;
-    min-height: 60px;
-  }
-
-  .card-image {
-    width: 40px;
-    height: 40px;
-    left: -12px;
-    border-width: 2px;
-  }
-
-  .card-info {
     margin-left: 30px;
-    padding-right: 25px;
+    width: calc(100% - 30px);
   }
-
-  .service-name {
-    font-size: 13px;
-    margin-bottom: 2px;
+  .card-image-container {
+    left: -30px;
+    width: 70px;
+    height: 70px;
   }
-
-  .service-description {
-    font-size: 10px;
-    line-height: 1.1;
+  .card-info {
+    padding-left: 10px;
   }
-
-  .card-plus-btn {
-    width: 20px;
-    height: 20px;
-    font-size: 12px;
-    bottom: 4px;
-    right: 4px;
-  }
-}
-
-/* Para tablets */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-
-  .service-card {
-    min-height: 75px;
+  .section-title-wrapper.left {
+    margin-left: 0;
+    align-self: center; /* En móvil se centra el título automáticamente */
   }
 }

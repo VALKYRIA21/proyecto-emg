@@ -1,4 +1,4 @@
-// ServiceCard.tsx
+import React from "react";
 // @ts-ignore
 import "../css/services.css";
 
@@ -18,31 +18,27 @@ export const ServiceCardComponent = ({
 }: ServiceCardProps) => {
   return (
     <div className="service-card">
-      <div className="card-content">
-        <div className="card-image-container">
-          <div className="card-image">
-            {service.image ? (
-              <img
-                src={service.image}
-                alt={service.name}
-              />
-            ) : (
-              <div className="image-placeholder">IMG</div>
-            )}
-          </div>
-        </div>
-
-        <div className="card-info">
-          <h3 className="service-name">{service.name}</h3>
-        </div>
-
-        <button
-          className="card-plus-btn"
-          onClick={() => onClick(service)}
-        >
-          +
-        </button>
+      <div className="card-image-container">
+        {service.image ? (
+          <img
+            src={service.image}
+            alt={service.name}
+          />
+        ) : (
+          <div className="image-placeholder">IMG</div>
+        )}
       </div>
+
+      <div className="card-info">
+        <h3 className="service-name">{service.name}</h3>
+      </div>
+
+      <button
+        className="card-plus-btn"
+        onClick={() => onClick(service)}
+      >
+        +
+      </button>
     </div>
   );
 };

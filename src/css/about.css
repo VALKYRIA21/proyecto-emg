@@ -1,21 +1,296 @@
-/* #13b454 */
-/* About styles */
-/* FontStyle 1 */
-@font-face {
-  font-family: "IstokWeb";
-  src: url("../assets/fonts/IstokWeb-Regular.ttf") format("truetype");
-  font-family: "ExoItalicFontWeightVariable";
-  src: url("../assets/fonts/Exo2-Italic-VariableFont_wght.ttf")
-    format("truetype");
-}
-/* FontStyle 2 */
-@font-face {
-  font-family: "ExoFontWeightVariable";
-  src: url("../assets/fonts/Exo-VariableFont_wght.ttf") format("truetype");
-}
-
+/* ACTUALIZA EL CONTENEDOR PARA USAR EL DEGRADADO DE VERDE OSCURO A VERDE CLARO/AMARILLENTO */
 .container-about {
-  background: #13b454;
+  background: linear-gradient(
+    to bottom,
+    #07ae4d 0%,
+    #29c061 30%,
+    #56d87a 59%,
+    #a8e13a 100%
+  ); /* Degradado ajustado a la imagen */
+  padding: 100px 5% 150px; /* Más padding debajo para acomodar la tarjeta */
+  position: relative;
+  min-height: 100vh;
+  margin-top: -5px;
+  margin-bottom: 0px;
+  overflow: hidden;
+}
 
-  padding: 20px 0;
+/* ONDA DECORATIVA (MANTENER COMO ESTÁ O ASEGURARSE DE QUE ESTÉN ESTAS REGLAS) */
+.about-wave-img {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 1;
+}
+
+.about-wave-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-height: 80px;
+  object-fit: cover;
+  object-position: center top;
+  transform: rotate(0deg);
+}
+
+/* ESTILOS PARA LOS CONTENEDORES Y LAS LÍNEAS DE LOS TÍTULOS */
+.about-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 150px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title-wrapper-about {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  margin-bottom: 40px;
+}
+
+.section-title-wrapper-about.right {
+  align-self: flex-end;
+  margin-right: 15vw;
+}
+
+.section-title-wrapper-about.left {
+  align-self: flex-start;
+  margin-left: 10vw;
+  margin-top: 100px; /* Separación de los textos superiores */
+}
+
+.section-title-wrapper-about .section-title {
+  font-family: "ExoItalicFontWeightVariable", sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  font-style: italic;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  padding-bottom: 8px; /* Espacio para que la línea quede debajo del texto */
+  text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Línea que empieza con un punto a la izquierda y se extiende hacia la derecha (Para "Quienes somos?") */
+.title-line-left {
+  position: absolute;
+  bottom: 0px;
+  left: -60px; /* Punto donde arranca */
+  width: calc(
+    100% + 100vw
+  ); /* Se extiende hasta salir de la pantalla por la derecha */
+  height: 2px;
+  background-color: #ffffff;
+}
+
+.title-line-left::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+/* Línea que empieza desde el borde izquierdo y termina con un punto a la derecha (Para "Contacto") */
+.title-line-right {
+  position: absolute;
+  bottom: 0px;
+  right: -60px; /* Posición del punto a la derecha del texto */
+  width: calc(100% + 100vw); /* Se extiende hasta salir por la izquierda */
+  height: 3px;
+  background-color: #ffffff;
+}
+
+.title-line-right::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+/* TEXTO ALINEADO A LA IZQUIERDA */
+.about-text-content {
+  color: #ffffff;
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 650px;
+  align-self: flex-start;
+  text-align: left;
+  margin-top: 20px;
+  margin-left: 10vw;
+  opacity: 0.95;
+}
+
+.about-text-content p {
+  margin-bottom: 25px;
+}
+
+.about-text-content p:first-of-type strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ESTILOS DE LA TARJETA DE CONTACTO */
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  background-color: #ffffff;
+  border-radius: 20px; /* Bordes redondeados de la tarjeta */
+  margin: 40px auto 0;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Sombra suave para resaltar */
+  overflow: hidden; /* Importante para que la imagen no se salga de los bordes redondeados */
+}
+
+.contact-image-container {
+  flex: 1;
+  min-height: 400px;
+  max-width: 50%;
+}
+
+.contact-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-form-container {
+  flex: 1;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form-title {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  color: #555555;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  line-height: 1.3;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px; /* Bordes redondeados sutiles en los inputs */
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 14px;
+  color: #333333;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: #11a74d;
+}
+
+.contact-submit-btn {
+  background-color: #4a4a4a; /* Gris oscuro para el botón ENVIAR */
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.contact-submit-btn:hover {
+  background-color: #333333;
+}
+
+/* RESPONSIVE: AJUSTES PARA PANTALLAS MÁS PEQUEÑAS */
+@media (max-width: 992px) {
+  .section-title-wrapper-about.right {
+    margin-right: 5vw;
+  }
+  .section-title-wrapper-about.left {
+    margin-left: 5vw;
+  }
+  .about-text-content {
+    margin-left: 5vw;
+    font-size: 17px;
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-card {
+    flex-direction: column; /* Tarjeta en columna para móvil */
+    max-width: 500px;
+  }
+
+  .contact-image-container {
+    max-width: 100%;
+    min-height: 250px;
+  }
+
+  .contact-form-container {
+    padding: 30px 20px;
+  }
+
+  .section-title-wrapper-about.left {
+    margin-left: 0;
+    align-self: center;
+  }
+  .section-title-wrapper-about.right {
+    margin-right: 0;
+    align-self: center;
+  }
+
+  /* Ajustar líneas en móvil (puedes dejarlas o quitarlas) */
+  .title-line-left,
+  .title-line-right {
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+  .title-line-left::before,
+  .title-line-right::after {
+    display: none;
+  }
+
+  .about-text-content {
+    align-self: center;
+    text-align: center;
+    margin-left: 0;
+    max-width: 90%;
+  }
 }

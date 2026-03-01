@@ -27,7 +27,6 @@ export const HeaderSection = () => {
             />
           </div>
 
-          {/* Hamburger Menu para móvil */}
           <button
             className={`hamburger-menu ${isMenuOpen ? "active" : ""}`}
             onClick={toggleMenu}
@@ -38,11 +37,10 @@ export const HeaderSection = () => {
             <span></span>
           </button>
 
-          {/* Menú principal */}
           <ul className={`nav-menu ${isMenuOpen ? "active" : ""}`}>
             <li>
               <a
-                href="/"
+                href="#about"
                 onClick={closeMenu}
               >
                 EMPRESA
@@ -50,7 +48,7 @@ export const HeaderSection = () => {
             </li>
             <li>
               <a
-                href="/"
+                href="#services"
                 onClick={closeMenu}
               >
                 SERVICIOS
@@ -58,18 +56,10 @@ export const HeaderSection = () => {
             </li>
             <li>
               <a
-                href="/"
+                href="#contact"
                 onClick={closeMenu}
               >
                 CONTACTO
-              </a>
-            </li>
-            <li>
-              <a
-                href="/"
-                onClick={closeMenu}
-              >
-                DÓNDE ESTAMOS?
               </a>
             </li>
             <li className="mobile-cotizar">
@@ -83,7 +73,6 @@ export const HeaderSection = () => {
             </li>
           </ul>
 
-          {/* Botón cotizar para desktop */}
           <a
             href="/"
             className="boton-cotizar desktop"
@@ -107,11 +96,20 @@ export const HeaderSection = () => {
         </div>
 
         <div className="container-foco">
-          {/* <img
+          <img
             src={require("../assets/img/mano-foco-imagen.webp")}
             alt="manoFoco"
             className="mano-foco"
-          /> */}
+          />
+        </div>
+
+        {/* WAVE DIVIDER CON IMAGEN */}
+        <div className="wave-divider-img">
+          <img
+            src={require("../assets/img/curva-header.png")}
+            alt="Onda decorativa"
+            className="wave-image"
+          />
         </div>
       </header>
     </>
