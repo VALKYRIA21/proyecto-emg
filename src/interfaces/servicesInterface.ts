@@ -3,6 +3,7 @@ interface Services {
   name: string;
   description: string;
   image: string;
+  detailedDescription?: string;
   valueToCalculator: ValuesToCalculator;
 }
 

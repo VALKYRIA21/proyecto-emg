@@ -251,30 +251,40 @@
 }
 
 @media (max-width: 768px) {
-  .contact-card {
-    flex-direction: column; /* Tarjeta en columna para móvil */
-    max-width: 500px;
+  .container-about {
+    padding: 60px 4% 100px;
+    min-height: auto;
   }
-
+  .about-content {
+    padding-top: 80px;
+  }
+  .contact-card {
+    flex-direction: column;
+    max-width: 95%;
+  }
   .contact-image-container {
     max-width: 100%;
-    min-height: 250px;
+    min-height: 200px;
   }
-
   .contact-form-container {
-    padding: 30px 20px;
+    padding: 25px 20px;
   }
-
+  .contact-form-title {
+    font-size: 18px;
+  }
+  .section-title-wrapper-about .section-title {
+    font-size: 26px;
+    white-space: normal;
+  }
   .section-title-wrapper-about.left {
     margin-left: 0;
+    margin-top: 50px;
     align-self: center;
   }
   .section-title-wrapper-about.right {
     margin-right: 0;
     align-self: center;
   }
-
-  /* Ajustar líneas en móvil (puedes dejarlas o quitarlas) */
   .title-line-left,
   .title-line-right {
     width: 100vw;
@@ -286,11 +296,46 @@
   .title-line-right::after {
     display: none;
   }
-
   .about-text-content {
     align-self: center;
     text-align: center;
     margin-left: 0;
-    max-width: 90%;
+    max-width: 95%;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ====== INPUT FOCUS ANIMATION ====== */
+.contact-input,
+.contact-textarea {
+  position: relative;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: #11a74d;
+  box-shadow: 0 2px 8px rgba(17, 167, 77, 0.15);
+  transform: translateY(-1px);
+  transition: all 0.3s ease;
+}
+@media (max-width: 400px) {
+  .container-about {
+    padding: 40px 3% 80px;
+  }
+  .about-content {
+    padding-top: 50px;
+  }
+  .section-title-wrapper-about .section-title {
+    font-size: 22px;
+  }
+  .about-text-content {
+    font-size: 14px;
+  }
+  .contact-form-container {
+    padding: 20px 15px;
   }
 }

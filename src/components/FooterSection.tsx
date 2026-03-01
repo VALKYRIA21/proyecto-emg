@@ -19,10 +19,15 @@ const SocialIconWrapper = styled.div`
   background-color: #ffffff;
   margin: 0 8px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
   &:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: scale(1.15) translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  }
+  @media (max-width: 768px) {
+    width: 36px;
+    height: 36px;
+    margin: 0 6px;
   }
 `;
 

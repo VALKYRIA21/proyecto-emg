@@ -185,12 +185,50 @@
 /* MANO DEL FOCO PEGADA AL BORDE */
 .mano-foco {
   position: absolute;
-  right: 0; /* Totalmente a la derecha */
+  right: 0;
   bottom: 22px;
   height: 85vh;
   max-height: 800px;
   object-fit: contain;
   pointer-events: auto;
+  /* Estado inicial: foco apagado */
+  filter: brightness(1) drop-shadow(0 0 0px transparent);
+  transition: filter 0.3s ease;
+}
+/* Foco ENCENDIDO: se activa al hacer scroll */
+.container-foco.foco-encendido .mano-foco {
+  animation:
+    focoEncendido 1.2s ease-out forwards,
+    float 4s ease-in-out infinite 1.2s;
+}
+
+/* Resplandor de luz detrás del foco */
+.container-foco::after {
+  content: "";
+  position: absolute;
+  /* Posición centrada sobre la parte superior del foco */
+  top: 18%;
+  right: 14%;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 70, 0.5) 0%,
+    rgba(255, 200, 50, 0.2) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* Cuando el foco se enciende, mostrar el resplandor */
+.container-foco.foco-encendido::after {
+  opacity: 1;
+  animation: glowPulse 3s ease-in-out infinite 1.2s;
 }
 
 .wave-divider-img {
@@ -200,6 +238,12 @@
   width: 100%;
   line-height: 0;
   z-index: 1;
+}
+.container-foco::after {
+  width: 180px;
+  height: 180px;
+  top: 22%;
+  right: 10%;
 }
 
 .wave-image {
@@ -229,6 +273,18 @@
     height: 100px; /* Para tablets */
     object-fit: cover;
   }
+  .section-titulo-parrafo {
+    margin-left: 30px;
+    padding: 40px 30px;
+    max-width: 500px;
+  }
+  .section-titulo-parrafo h1 {
+    font-size: 2.8rem;
+  }
+  .mano-foco {
+    height: 65vh;
+    opacity: 0.7;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -244,6 +300,7 @@
     margin-left: 35px;
     margin-right: 20px;
   }
+
   .section-titulo-parrafo {
     margin-left: 95px;
     margin-top: 10vh;
@@ -269,7 +326,7 @@
     background-color: #07ae4d;
     flex-direction: column;
     padding-top: 80px;
-    transition: right 0.3s ease;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
   }
   .nav-menu.active {
@@ -278,7 +335,36 @@
   .nav-menu li {
     width: 100%;
     text-align: center;
+    opacity: 0;
+    transform: translateX(20px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
   }
+
+  .nav-menu.active li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .nav-menu.active li:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+  .nav-menu.active li:nth-child(2) {
+    transition-delay: 0.2s;
+  }
+  .nav-menu.active li:nth-child(3) {
+    transition-delay: 0.3s;
+  }
+  .nav-menu.active li:nth-child(4) {
+    transition-delay: 0.4s;
+  }
+  .container-foco::after {
+    width: 150px;
+    height: 150px;
+    top: 22%;
+    right: 8%;
+  }
+
   .nav-menu li a {
     font-size: 18px;
     padding: 15px 0;
@@ -322,5 +408,101 @@
     right: 0;
     height: 60vh;
     opacity: 0.6;
+  }
+}
+
+/* ====== HERO ENTRANCE ANIMATIONS ====== */
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.section-titulo-parrafo h1 {
+  animation: heroSlideUp 0.9s ease-out both;
+  animation-delay: 0.3s;
+}
+
+.section-titulo-parrafo h4 {
+  animation: heroSlideUp 0.9s ease-out both;
+  animation-delay: 0.6s;
+}
+
+.servicios-link {
+  animation: heroFadeIn 0.8s ease-out both;
+  animation-delay: 0.9s;
+}
+
+/* ====== FLOATING ANIMATION (MANO FOCO) ====== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.mano-foco {
+  animation: none;
+}
+/* Bloqueo de scroll con menú abierto */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Pantallas extra pequeñas */
+@media (max-width: 400px) {
+  .section-titulo-parrafo h1 {
+    font-size: 1.8rem;
+  }
+  .section-titulo-parrafo h4 {
+    font-size: 0.95rem;
+  }
+  .logo {
+    height: 44px;
+    width: 120px;
+  }
+}
+/* ====== EFECTO FOCO ENCENDIDO AL SCROLL ====== */
+@keyframes focoEncendido {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 0px transparent);
+  }
+  40% {
+    filter: brightness(1.15) drop-shadow(0 -60px 40px rgba(255, 210, 70, 0.35));
+  }
+  70% {
+    filter: brightness(1.25) drop-shadow(0 -80px 60px rgba(255, 210, 70, 0.5));
+  }
+  100% {
+    filter: brightness(1.2) drop-shadow(0 -70px 50px rgba(255, 200, 50, 0.45));
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -55%) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -55%) scale(1.08);
   }
 }

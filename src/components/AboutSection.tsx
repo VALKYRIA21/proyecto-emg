@@ -19,12 +19,12 @@ export const AboutSection = () => {
 
       <div className="about-content">
         {/* SECCIÓN: QUIÉNES SOMOS */}
-        <div className="section-title-wrapper-about right">
+        <div className="section-title-wrapper-about right reveal from-right">
           <div className="title-line-left"></div>
           <h2 className="section-title text-white">Quienes somos?</h2>
         </div>
         <br />
-        <div className="about-text-content">
+        <div className="about-text-content reveal from-left">
           <p>
             Somos <strong>Proyectos EMG</strong>, tu socio integral en
             soluciones eléctricas. Nos dedicamos a proporcionar servicios
@@ -41,12 +41,12 @@ export const AboutSection = () => {
         </div>
 
         {/* SECCIÓN: CONTACTO */}
-        <div className="section-title-wrapper-about left mt-5">
+        <div className="section-title-wrapper-about left mt-5 reveal from-left">
           <div className="title-line-right"></div>
           <h2 className="section-title text-white">Contacto</h2>
         </div>
 
-        <div className="contact-card">
+        <div className="contact-card reveal">
           <div className="contact-image-container">
             {/* Asegúrate de tener una imagen similar en tus assets o ajusta la ruta */}
             <img

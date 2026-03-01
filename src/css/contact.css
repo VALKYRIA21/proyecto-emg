@@ -144,21 +144,55 @@
 }
 
 @media (max-width: 768px) {
+  .container-contact {
+    padding: 10px 4% 60px;
+  }
   .contact-card {
     flex-direction: column;
+    min-height: auto;
   }
   .contact-image-col {
     flex: none;
-    height: 250px;
+    height: 200px;
   }
   .contact-image-col img {
     position: relative;
   }
   .contact-form-col {
-    padding: 30px 20px;
+    padding: 25px 20px;
+  }
+  .contact-form-col h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+  .contact-form-col h3 br {
+    display: none;
+  }
+  .contact-form {
+    gap: 15px;
+  }
+  .contact-form button {
+    padding: 14px 0;
+    font-size: 15px;
   }
   .mb-contact {
     align-items: center;
     margin-left: 0;
+    margin-bottom: 30px;
+  }
+  .contact-left-line {
+    height: 3px;
+  }
+}
+
+@media (max-width: 400px) {
+  .contact-form-col {
+    padding: 20px 15px;
+  }
+  .contact-form-col h3 {
+    font-size: 15px;
+  }
+  .contact-image-col {
+    height: 160px;
   }
 }

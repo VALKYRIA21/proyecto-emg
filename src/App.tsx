@@ -7,7 +7,10 @@ import {
 } from "./components";
 import "./css/global.css";
 
+import { useScrollReveal } from "./hooks/useScrollReveal";
+
 function App() {
+  useScrollReveal();
   return (
     <>
       <HeaderSection />

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 
 // Styles
 // @ts-ignore
@@ -7,12 +7,29 @@ import "../css/header.css";
 export const HeaderSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const [focoEncendido, setFocoEncendido] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50 && !focoEncendido) {
+        setFocoEncendido(true);
+        // Se remueve el listener porque solo se necesita una vez
+        window.removeEventListener("scroll", handleScroll);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [focoEncendido]);
+
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    const next = !isMenuOpen;
+    setIsMenuOpen(next);
+    document.body.classList.toggle("menu-open", next);
   };
 
   const closeMenu = () => {
-    setIsMenuOpen(false);
+    document.body.classList.remove("menu-open");
   };
 
   return (
@@ -64,7 +81,7 @@ export const HeaderSection = () => {
             </li>
             <li className="mobile-cotizar">
               <a
-                href="/"
+                href="#services"
                 className="boton-cotizar mobile"
                 onClick={closeMenu}
               >
@@ -95,7 +112,9 @@ export const HeaderSection = () => {
           </a>
         </div>
 
-        <div className="container-foco">
+        <div
+          className={`container-foco ${focoEncendido ? "foco-encendido" : ""}`}
+        >
           <img
             src={require("../assets/img/mano-foco-imagen.webp")}
             alt="manoFoco"
