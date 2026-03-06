@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
+import { DarkMode, LightMode } from "@mui/icons-material";
+
+// Hooks
+import { useTheme } from "../hooks/useTheme";
 
 // Styles
 // @ts-ignore
 import "../css/header.css";
 
 export const HeaderSection = () => {
+  const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [focoEncendido, setFocoEncendido] = useState(false);
@@ -52,6 +57,18 @@ export const HeaderSection = () => {
             <span></span>
             <span></span>
             <span></span>
+          </button>
+
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Cambiar tema"
+          >
+            {theme === "light" ? (
+              <DarkMode sx={{ color: "#fff" }} />
+            ) : (
+              <LightMode sx={{ color: "#fff" }} />
+            )}
           </button>
 
           <ul className={`nav-menu ${isMenuOpen ? "active" : ""}`}>
@@ -125,7 +142,11 @@ export const HeaderSection = () => {
         {/* WAVE DIVIDER CON IMAGEN */}
         <div className="wave-divider-img">
           <img
-            src={require("../assets/img/curva-header.png")}
+            src={
+              theme === "light"
+                ? require("../assets/img/curva-header.png")
+                : require("../assets/img/curva-header-black.png")
+            }
             alt="Onda decorativa"
             className="wave-image"
           />

@@ -1,8 +1,11 @@
 import React from "react";
 // @ts-ignore
 import "../css/about.css";
+// Hooks
+import { useTheme } from "../hooks/useTheme";
 
 export const AboutSection = () => {
+  const { theme } = useTheme();
   return (
     <div
       className="container-about"
@@ -11,7 +14,11 @@ export const AboutSection = () => {
       {/* OLA SUPERIOR INVERTIDA */}
       <div className="about-wave-img">
         <img
-          src={require("../assets/img/curva-about.png")}
+          src={
+            theme === "light"
+              ? require("../assets/img/curva-about.png")
+              : require("../assets/img/curva-about-black.png")
+          }
           alt="Onda decorativa superior"
           className="about-wave-image"
         />

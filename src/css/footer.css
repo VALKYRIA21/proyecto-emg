@@ -8,10 +8,11 @@
 }
 
 footer.footer {
-  background-color: #07ae4d !important; /* Heredará el gradiente global */
-  color: white;
+  background-color: var(--footer-bg) !important; /* Heredará el gradiente global */
+  color: var(--white);
   padding: 40px 5% 20px;
   font-family: "IstokWeb", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .footer-top-row {
@@ -41,7 +42,7 @@ footer.footer {
   font-weight: bold;
   margin: 0;
   font-size: 16px;
-  color: #fff;
+  color: var(--white);
 }
 .footer-top-right {
   flex: 1;
@@ -80,15 +81,15 @@ footer.footer {
 .small-icon {
   font-size: 16px !important;
   margin-right: 5px;
-  color: #fff;
+  color: var(--white);
 }
 .footer-bottom-col span {
   font-weight: bold;
-  color: #fff;
+  color: var(--white);
 }
 .footer-bottom-col p {
   margin: 0;
-  color: #fff;
+  color: var(--white);
 }
 
 @media (max-width: 768px) {

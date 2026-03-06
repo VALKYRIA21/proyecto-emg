@@ -4,6 +4,7 @@ import {
   FooterSection,
   HeaderSection,
   ServicesSection,
+  ExchangeCalculatorSection,
 } from "./components";
 import "./css/global.css";
 
@@ -18,6 +19,7 @@ function App() {
       <div className="bottom-gradient-wrapper">
         <AboutSection />
         {/* <ContactSection /> */}
+        {/* <ExchangeCalculatorSection /> */}
         <FooterSection />
       </div>
     </>

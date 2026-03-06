@@ -1,0 +1,208 @@
+.calculator-section {
+  padding: 80px 0 100px;
+  position: relative;
+  z-index: 2;
+}
+
+.calculator-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.calculator-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+/* Dashboard de Tasas */
+.rates-dashboard {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.rate-card {
+  background: var(--transparent-bg);
+  backdrop-filter: blur(10px);
+  padding: 20px 30px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.rate-card:hover {
+  transform: translateY(-5px);
+}
+
+.rate-card.highlighted {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--accent-lime);
+}
+
+.rate-label {
+  font-family: "IstokWeb", sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rate-value {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+/* Card del Conversor */
+.converter-card {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 25px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(7, 174, 77, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.converter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--input-border);
+  padding-bottom: 15px;
+}
+
+.converter-header h3 {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.last-updated {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.converter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-family: "IstokWeb", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--accent-emerald);
+  box-shadow: 0 0 10px rgba(7, 174, 77, 0.1);
+}
+
+.divider-icon {
+  align-self: center;
+  color: var(--accent-emerald);
+  font-size: 24px;
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.result-group {
+  margin-top: 10px;
+  padding: 20px;
+  background: var(--bg-primary);
+  border-radius: 15px;
+  border-left: 5px solid var(--accent-emerald);
+}
+
+.result-group label {
+  display: block;
+  font-family: "IstokWeb", sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.result-display {
+  font-family: "ExoFontWeightVariable", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  word-break: break-all;
+}
+
+.calc-error {
+  color: #ff4d4d;
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .calculator-section {
+    padding: 60px 0;
+  }
+  .converter-card {
+    padding: 30px 20px;
+  }
+  .rate-card {
+    flex: 1;
+    min-width: 140px;
+    padding: 15px;
+  }
+  .rate-value {
+    font-size: 20px;
+  }
+  .result-display {
+    font-size: 22px;
+  }
+  .converter-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}

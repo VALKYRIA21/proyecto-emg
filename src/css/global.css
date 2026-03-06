@@ -1,3 +1,41 @@
+:root {
+  --bg-primary: #ffffff;
+  --transparent-bg: rgba(255, 255, 255, 0.9);
+  --text-primary: #333333;
+  --text-secondary: #515151;
+  --accent-emerald: #07ae4d;
+  --accent-lime: #a8e13a;
+  --accent-green-dark: #008f45;
+  --white: #ffffff;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --input-bg: #ffffff;
+  --input-border: #cccccc;
+  --footer-bg: #07ae4d;
+  --nav-bg-mobile: #07ae4d;
+  --btn-secondary-hover: #dde2e6;
+  --bg-gradient: linear-gradient(180deg, #07ae4d 0%, #a8e13a 100%);
+}
+
+[data-theme='dark'] {
+  --bg-primary: #121212;
+  --transparent-bg: rgba(18, 18, 18, 0.9);
+  --text-primary: #f5f5f5;
+  --text-secondary: #b0b0b0;
+  --accent-emerald: #09cf5c;
+  --accent-lime: #b9f24e;
+  --accent-green-dark: #00a859;
+  --white: #f5f5f5;
+  --card-bg: #1e1e1e;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --input-bg: #2a2a2a;
+  --input-border: #444444;
+  --footer-bg: #054d22;
+  --nav-bg-mobile: #1e1e1e;
+  --btn-secondary-hover: #333333;
+  --bg-gradient: linear-gradient(180deg, #054d22 0%, #121212 100%);
+}
+
 /* ====== RESET GLOBAL MOBILE-FRIENDLY ====== */
 *,
 *::before,
@@ -14,6 +52,9 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 img {
@@ -23,10 +64,11 @@ img {
 
 /* Gradiente gigante de Esmeralda oscuro a Verde Lima amarillento */
 .bottom-gradient-wrapper {
-  background: linear-gradient(180deg, #07ae4d 0%, #a8e13a 100%);
+  background: var(--bg-gradient);
   width: 100%;
   position: relative;
   overflow: hidden;
+  transition: background 0.3s ease;
 }
 
 /* ====== SCROLL REVEAL ANIMATIONS ====== */

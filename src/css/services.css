@@ -3,6 +3,11 @@
   src: url("../assets/fonts/IstokWeb-Regular.ttf") format("truetype");
 }
 @font-face {
+  font-family: "ExoItalicFontWeightVariable";
+  src: url("../assets/fonts/Exo2-Italic-VariableFont_wght.ttf")
+    format("truetype");
+}
+@font-face {
   font-family: "ExoFontWeightVariable";
   src: url("../assets/fonts/Exo-VariableFont_wght.ttf") format("truetype");
 }
@@ -28,14 +33,15 @@
   margin-left: max(5vw, calc((100% - 1200px) / 2 + 10vw));
 }
 .section-title {
-  font-family: "IstokWeb", sans-serif;
-  font-size: 28px;
+  font-family: "ExoItalicFontWeightVariable", sans-serif;
+  font-size: 36px;
+  font-weight: 500;
   font-style: italic;
-  font-weight: 400;
   margin: 0;
+  text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.2);
 }
 .text-gray {
-  color: #515151;
+  color: var(--text-secondary);
 }
 
 /* LÍNEA PEGADA AL EXTREMO IZQUIERDO DE LA PANTALLA */
@@ -46,7 +52,7 @@
   left: auto; /* <-- IMPORTANTE: Borra el left: -50vw anterior */
   width: 100vw; /* <-- Cruza el 100% real de la pantalla hacia la izquierda (así se pega siempre a la izquierda) */
   height: 2px;
-  background-color: #515151;
+  background-color: var(--text-secondary);
 }
 
 .section-title-wrapper.left .title-line::after {
@@ -60,6 +66,53 @@
   background-color: inherit;
 }
 
+.category-slider-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  padding: 0 5%;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+
+.category-slider-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.category-slider {
+  display: flex;
+  gap: 15px;
+  background-color: var(--card-bg);
+  padding: 8px;
+  border-radius: 50px;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease;
+}
+
+.category-btn {
+  background: none;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-family: "IstokWeb", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.category-btn:hover {
+  color: var(--accent-emerald);
+}
+
+.category-btn.active {
+  background-color: var(--accent-emerald);
+  color: var(--white);
+  box-shadow: 0 4px 10px rgba(7, 174, 77, 0.3);
+}
+
 .services-container {
   max-width: 1000px; /* <-- Mantiene el agrupamiento de las tarjetas */
   margin: 0 auto; /* <-- Centra el grid de tarjetas nuevamente */
@@ -71,7 +124,7 @@
 .service-name {
   font-family: "IstokWeb", sans-serif;
   font-size: 16px; /* Ligeramente más grande */
-  color: #515151; /* Gris oscuro en lugar de #333 */
+  color: var(--text-secondary); /* Gris oscuro en lugar de #333 */
   margin: 0;
   line-height: 1.4;
 }
@@ -85,19 +138,20 @@
 
 .service-card {
   position: relative;
-  background-color: #ffffff;
+  background-color: var(--card-bg);
   border-radius: 15px; /* <-- Cambiado de 100px a 15px para estilo de tarjeta */
   display: flex;
   align-items: center;
   padding: 25px 30px 25px 75px; /* <-- Padding ajustado para balancear el texto con la foto redonda */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra elegante similar a la imagen */
+  box-shadow: var(--card-shadow); /* Sombra elegante similar a la imagen */
   border: none;
   width: calc(100% - 50px);
   min-height: 110px; /* <-- Aumentamos altura para dar espacio al texto */
   margin-left: 50px;
   transition:
     transform 0.2s,
-    box-shadow 0.2s;
+    box-shadow 0.2s,
+    background-color 0.3s ease;
   overflow: visible !important;
 }
 
@@ -114,10 +168,13 @@
   width: 110px; /* <-- Aumentado de 95px a 110px */
   height: 110px; /* <-- Aumentado de 95px a 110px */
   border-radius: 50%;
-  border: 4px solid #515151; /* <-- El grosor gris de la maqueta */
+  border: 4px solid var(--text-secondary); /* <-- El grosor gris de la maqueta */
   overflow: hidden;
-  background: #fff;
+  background: var(--card-bg);
   z-index: 2;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .card-image-container img {
@@ -145,7 +202,9 @@
     "ExoFontWeightVariable", "IstokWeb", sans-serif; /* Usamos Exo para más elegancia */
   font-size: 17px; /* Aumentamos el tamaño de 14px a 17px para mejorar la legibilidad */
   font-weight: 600; /* Grosor semi-bold de la fuente variable para que el título resalte claramente */
-  color: #3f3f3f; /* Un gris levemente más profundo y definido para mayor contraste que #515151 */
+  color: var(
+    --text-primary
+  ); /* Un gris levemente más profundo y definido para mayor contraste que #515151 */
   margin: 0;
   line-height: 1.35; /* Interlineado ajustado y balanceado para cuando el título ocupa 2 líneas */
   letter-spacing: -0.01em; /* Un tracking ligeramente negativo da ese toque moderno corporativo */
@@ -157,8 +216,8 @@
   right: 0px; /* <-- Asegura tope derecha */
   width: 40px;
   height: 40px;
-  background-color: #00a859;
-  color: white;
+  background-color: var(--accent-emerald);
+  color: var(--white);
   border: none;
   border-radius: 15px 0 15px 0 !important; /* <-- Curvado Top-Left y Bottom-Right adaptándose al .service-card principal */
   font-size: 28px;
@@ -174,7 +233,7 @@
 }
 
 .card-plus-btn:hover {
-  background-color: #008f45;
+  background-color: var(--accent-green-dark);
   transform: scale(1.05); /* Pequeño efecto al pasar el mouse */
 }
 
@@ -259,7 +318,7 @@
 .modal-title {
   text-align: center;
   margin-bottom: 14px;
-  color: #3f3f3f;
+  color: var(--text-primary);
   font-family: "ExoFontWeightVariable", "IstokWeb", sans-serif;
   font-weight: 700;
   font-size: 1.35rem;
@@ -275,9 +334,9 @@
 
 .stepper-indicator .step {
   padding: 8px 16px;
-  background-color: #f1f1f1;
+  background-color: var(--input-bg);
   border-radius: 6px;
-  color: #888;
+  color: var(--text-secondary);
   font-weight: 600;
   font-size: 0.9rem;
   transition: all 0.3s ease;
@@ -285,22 +344,22 @@
 }
 
 .stepper-indicator .step.active {
-  background-color: #07ae4d;
+  background-color: var(--accent-emerald);
   box-shadow: 0 4px 6px rgba(7, 174, 77, 0.25);
-  color: white;
+  color: var(--white);
 }
 
 .stepper-indicator .step-line {
   height: 3px;
   width: 50px;
-  background-color: #f1f1f1;
+  background-color: var(--input-bg);
   margin: 0 10px;
   border-radius: 2px;
   transition: background-color 0.3s ease;
 }
 
 .stepper-indicator .step-line.active {
-  background-color: #07ae4d;
+  background-color: var(--accent-emerald);
 }
 
 /* Step 1: Info */
@@ -336,7 +395,7 @@
 .service-detailed-desc {
   text-align: justify;
   line-height: 1.6;
-  color: #515151;
+  color: var(--text-secondary);
   font-family: "IstokWeb", sans-serif;
   font-size: 0.95rem;
 }
@@ -356,7 +415,7 @@
 
 .form-group label {
   font-weight: 600;
-  color: #3f3f3f;
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-family: "IstokWeb", sans-serif;
 }
@@ -364,12 +423,16 @@
 .form-group input,
 .form-group textarea {
   padding: 8px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
   border-radius: 6px;
   font-family: "IstokWeb", sans-serif;
   font-size: 14px;
-  color: #333;
-  transition: border-color 0.2s;
+  color: var(--text-primary);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .form-group textarea {
@@ -379,7 +442,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: var(--accent-emerald);
 }
 
 /* Actions & Buttons */
@@ -412,22 +475,22 @@
 }
 
 .btn-primary {
-  background-color: #07ae4d;
-  color: white;
+  background-color: var(--accent-emerald);
+  color: var(--white);
 }
 
 .btn-primary:hover {
-  background-color: #008f45;
+  background-color: var(--accent-green-dark);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btn-secondary {
-  color: #515151;
+  color: var(--text-secondary);
 }
 
 .btn-secondary:hover {
-  background-color: #dde2e6;
+  background-color: var(--btn-secondary-hover);
 }
 
 /* Animations */
@@ -462,10 +525,13 @@
 }
 
 .modal-content {
-  background-color: #fff;
+  background-color: var(--card-bg);
   border-radius: 12px;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--card-shadow);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .modal-close {
@@ -475,7 +541,7 @@
   background: none;
   border: none;
   font-size: 1.6rem;
-  color: #008f45;
+  color: var(--accent-green-dark);
   cursor: pointer;
   line-height: 1;
   transition: color 0.2s;
@@ -484,7 +550,7 @@
 }
 
 .modal-close:hover {
-  color: #333;
+  color: var(--text-primary);
 }
 
 @media (max-width: 400px) {

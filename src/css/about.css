@@ -1,18 +1,12 @@
-/* ACTUALIZA EL CONTENEDOR PARA USAR EL DEGRADADO DE VERDE OSCURO A VERDE CLARO/AMARILLENTO */
 .container-about {
-  background: linear-gradient(
-    to bottom,
-    #07ae4d 0%,
-    #29c061 30%,
-    #56d87a 59%,
-    #a8e13a 100%
-  ); /* Degradado ajustado a la imagen */
+  background: var(--bg-gradient);
   padding: 100px 5% 150px; /* Más padding debajo para acomodar la tarjeta */
   position: relative;
   min-height: 100vh;
   margin-top: -5px;
   margin-bottom: 0px;
   overflow: hidden;
+  transition: background 0.3s ease;
 }
 
 /* ONDA DECORATIVA (MANTENER COMO ESTÁ O ASEGURARSE DE QUE ESTÉN ESTAS REGLAS) */
@@ -72,7 +66,7 @@
   margin: 0;
   white-space: nowrap;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--white);
   padding-bottom: 8px; /* Espacio para que la línea quede debajo del texto */
   text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.3);
 }
@@ -86,7 +80,7 @@
     100% + 100vw
   ); /* Se extiende hasta salir de la pantalla por la derecha */
   height: 2px;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 .title-line-left::before {
@@ -97,7 +91,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 /* Línea que empieza desde el borde izquierdo y termina con un punto a la derecha (Para "Contacto") */
@@ -107,7 +101,7 @@
   right: -60px; /* Posición del punto a la derecha del texto */
   width: calc(100% + 100vw); /* Se extiende hasta salir por la izquierda */
   height: 3px;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 .title-line-right::after {
@@ -118,12 +112,12 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--white);
 }
 
 /* TEXTO ALINEADO A LA IZQUIERDA */
 .about-text-content {
-  color: #ffffff;
+  color: var(--white);
   font-family: "ExoFontWeightVariable", sans-serif;
   font-size: 18px;
   font-weight: 300;
@@ -142,20 +136,21 @@
 
 .about-text-content p:first-of-type strong {
   font-weight: 600;
-  color: #ffffff;
+  color: var(--white);
 }
 
 /* ESTILOS DE LA TARJETA DE CONTACTO */
 .contact-card {
   display: flex;
   flex-direction: row;
-  background-color: #ffffff;
+  background-color: var(--card-bg);
   border-radius: 20px; /* Bordes redondeados de la tarjeta */
   margin: 40px auto 0;
   max-width: 900px;
   width: 100%;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Sombra suave para resaltar */
+  box-shadow: var(--card-shadow); /* Sombra suave para resaltar */
   overflow: hidden; /* Importante para que la imagen no se salga de los bordes redondeados */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-image-container {
@@ -181,7 +176,7 @@
 
 .contact-form-title {
   font-family: "ExoFontWeightVariable", sans-serif;
-  color: #555555;
+  color: var(--text-primary);
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 30px;
@@ -198,13 +193,14 @@
 .contact-textarea {
   width: 100%;
   padding: 12px 15px;
-  border: 1px solid #cccccc;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
   border-radius: 6px; /* Bordes redondeados sutiles en los inputs */
   font-family: "ExoFontWeightVariable", sans-serif;
   font-size: 14px;
-  color: #333333;
+  color: var(--text-primary);
   outline: none;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 }
 
 .contact-textarea {
@@ -214,7 +210,7 @@
 
 .contact-input:focus,
 .contact-textarea:focus {
-  border-color: #11a74d;
+  border-color: var(--accent-emerald);
 }
 
 .contact-submit-btn {
@@ -317,7 +313,7 @@
 
 .contact-input:focus,
 .contact-textarea:focus {
-  border-color: #11a74d;
+  border-color: var(--accent-emerald);
   box-shadow: 0 2px 8px rgba(17, 167, 77, 0.15);
   transform: translateY(-1px);
   transition: all 0.3s ease;
