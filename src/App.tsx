@@ -4,7 +4,7 @@ import {
   FooterSection,
   HeaderSection,
   ServicesSection,
-  ExchangeCalculatorSection,
+  //ExchangeCalculatorSection,
 } from "./components";
 import "./css/global.css";
 
