@@ -1,6 +1,5 @@
 # Proyectos EMG
 
-![Captura de Proyectos EMG / Proyectos EMG screenshot](docs/screenshot-emg.png)
 
 ---
 
