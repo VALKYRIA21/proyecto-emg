@@ -67,8 +67,9 @@
   display: flex;
   overflow: hidden;
   box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border);
   min-height: 380px;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .contact-image-col {
   flex: 0 0 45%;
@@ -124,11 +125,11 @@
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #888;
+  color: var(--muted);
 }
 
 .contact-form button {
-  background-color: var(--text-secondary);
+  background-color: var(--btn-secondary);
   color: var(--white);
   border: none;
   border-radius: 15px;
@@ -141,7 +142,7 @@
   transition: background-color 0.2s, color 0.2s;
 }
 .contact-form button:hover {
-  background-color: var(--text-primary);
+  background-color: var(--btn-secondary-active);
 }
 
 @media (max-width: 768px) {

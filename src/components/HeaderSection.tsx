@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { DarkMode, LightMode } from "@mui/icons-material";
+// import { DarkMode, LightMode } from "@mui/icons-material";
 
 // Hooks
 import { useTheme } from "../hooks/useTheme";
@@ -9,7 +9,7 @@ import { useTheme } from "../hooks/useTheme";
 import "../css/header.css";
 
 export const HeaderSection = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme /*, toggleTheme */ } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [focoEncendido, setFocoEncendido] = useState(false);
@@ -59,6 +59,7 @@ export const HeaderSection = () => {
             <span></span>
           </button>
 
+          {/* Modo oscuro oculto temporalmente
           <button
             className="theme-toggle"
             onClick={toggleTheme}
@@ -70,6 +71,7 @@ export const HeaderSection = () => {
               <LightMode sx={{ color: "#fff" }} />
             )}
           </button>
+          */}
 
           <ul className={`nav-menu ${isMenuOpen ? "active" : ""}`}>
             <li>

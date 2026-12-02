@@ -149,8 +149,9 @@
   max-width: 900px;
   width: 100%;
   box-shadow: var(--card-shadow); /* Sombra suave para resaltar */
+  border: 1px solid var(--card-border);
   overflow: hidden; /* Importante para que la imagen no se salga de los bordes redondeados */
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .contact-image-container {
@@ -214,8 +215,8 @@
 }
 
 .contact-submit-btn {
-  background-color: #4a4a4a; /* Gris oscuro para el botón ENVIAR */
-  color: #ffffff;
+  background-color: var(--btn-secondary);
+  color: var(--white);
   border: none;
   border-radius: 6px;
   padding: 14px;
@@ -228,7 +229,7 @@
 }
 
 .contact-submit-btn:hover {
-  background-color: #333333;
+  background-color: var(--btn-secondary-active);
 }
 
 /* RESPONSIVE: AJUSTES PARA PANTALLAS MÁS PEQUEÑAS */

@@ -273,7 +273,7 @@
 }
 
 .wave-image {
-  filter: drop-shadow(0 -31px 0 white); /* Extiende el blanco hacia arriba */
+  filter: drop-shadow(0 -31px 0 var(--bg-primary)); /* Extiende el fondo del tema hacia arriba */
 }
 
 /* Ajustes para móviles */

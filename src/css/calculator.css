@@ -37,7 +37,7 @@
   align-items: center;
   min-width: 180px;
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
   transition: transform 0.3s ease;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .rate-card.highlighted {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--surface-glow);
   border: 1px solid var(--accent-lime);
 }
 
@@ -74,9 +74,9 @@
   max-width: 600px;
   border-radius: 25px;
   padding: 40px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(7, 174, 77, 0.1);
-  transition: background-color 0.3s ease;
+  box-shadow: 0 20px 40px var(--card-shadow);
+  border: 1px solid var(--card-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .converter-header {
